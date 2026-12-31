@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNSS Speed — Play Store</title>
+<meta name="description" content="GNSS Speed — high-precision GNSS speedometer for road, sea and air. Install or download the APK.">
+<meta property="og:title" content="GNSS Speed">
+<meta property="og:image" content="screenshots/main.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#fff;--fg:#202124;--sub:#5f6368;--line:#e8eaed;--blue:#0b57d0;--blue-h:#0a4cb5;--chip:#f1f3f4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 22px}
+.burger{display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.burger i{width:20px;height:2px;background:var(--fg);display:block}
+.playlogo{font-size:22px;font-weight:500;display:flex;align-items:center}
+.playlogo .tri{background:linear-gradient(135deg,#00c1ff,#00e676 35%,#ffc400 70%,#ff4e45);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:17px;margin-right:7px}
+.crumb{color:var(--sub);font-size:14px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+.cols{display:grid;grid-template-columns:400px 1fr;gap:44px}
+@media(max-width:920px){.cols{grid-template-columns:1fr}.left{position:static!important}}
+.left{position:sticky;top:80px;align-self:start}
+
+.apphead{display:flex;gap:20px;align-items:center}
+.apphead img{width:88px;height:88px;border-radius:22%;flex-shrink:0}
+.apphead h1{font-size:27px;font-weight:500;line-height:1.2}
+.dev{color:var(--blue);font-size:14px;margin-top:6px}
+
+.stats{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0}
+.stats .cell{flex:1;text-align:center;padding:12px 4px}
+.stats .cell+.cell{border-left:1px solid var(--line)}
+.stats .v{font-size:15px;font-weight:500}
+.stats .l{font-size:12px;color:var(--sub);margin-top:3px}
+
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:26px;background:var(--blue);color:#fff;font-size:16px;font-weight:500;cursor:pointer;text-align:center;font-family:inherit}
+.btn:hover{background:var(--blue-h)}
+.note{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.5}
+
+h2.sec{font-size:18px;font-weight:500;margin:34px 0 16px}
+p.desc{font-size:15px;line-height:1.65;color:#3c4043}
+ul.feat{margin:14px 0 0 20px}
+ul.feat li{font-size:14.5px;line-height:1.7;color:#3c4043}
+.whatsnew{font-size:14px;color:#3c4043;margin-top:10px}
+
+.shots{display:flex;gap:30px;flex-wrap:wrap}
+.shot{text-align:center}
+.phone{width:295px;background:#0d1117;border-radius:36px;padding:10px;border:1px solid #d5dbe1;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.phone img{width:100%;display:block;border-radius:26px}
+.shot .cap{margin-top:12px;color:var(--sub);font-size:14px}
+
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.info .i{background:#fff;padding:14px 16px}
+.info .k{font-size:12px;color:var(--sub)}
+.info .val{font-size:14px;font-weight:500;margin-top:4px;word-break:break-all}
+.chip{display:inline-block;background:var(--chip);border-radius:16px;padding:6px 14px;font-size:13px;margin:0 8px 8px 0}
+
+footer{border-top:1px solid var(--line);padding:22px;color:var(--sub);font-size:13px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="burger"><i></i><i></i><i></i></div>
+  <span class="playlogo"><span class="tri">▶</span>Play</span>
+  <span class="crumb">/ Apps</span>
+</div>
+
+<div class="wrap">
+  <div class="cols">
+
+    <!-- LEFT: app info -->
+    <div class="left">
+      <div class="apphead">
+        <img src="icon.png" alt="GNSS Speed icon">
+        <div>
+          <h1>GNSS Speed</h1>
+          <a class="dev" href="#">GNSS Speed</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="cell"><div class="v">19.8 MB</div><div class="l">Size</div></div>
+        <div class="cell"><div class="v">1.0</div><div class="l">Version</div></div>
+        <div class="cell"><div class="v">Everyone</div><div class="l">Rated</div></div>
+      </div>
+
+      <a id="install-btn" href="app-release.apk" download="GNSSSpeed-v1.0.apk" class="btn">Install</a>
+      <p class="note" id="install-note"></p>
+
+      <p class="note" style="margin-top:20px">No in-app purchases.</p>
+    </div>
+
+    <!-- RIGHT: screenshots + about + info -->
+    <div>
+      <h2 class="sec">Screenshots</h2>
+      <div class="shots">
+        <div class="shot">
+          <div class="phone"><img src="screenshots/main.png" alt="Main screen"></div>
+          <div class="cap">Main screen — live speedometer</div>
+        </div>
+        <div class="shot">
+          <div class="phone"><img src="screenshots/settings.png" alt="Settings screen"></div>
+          <div class="cap">Settings</div>
+        </div>
+      </div>
+
+      <h2 class="sec">About this app</h2>
+      <p class="desc">GNSS Speed turns your phone's GNSS receiver into a large, easy-to-read speedometer for road, sea and air. The seven-segment display shows your current speed at a glance, while satellite status, accuracy, altitude and heading are tracked in real time.</p>
+      <ul class="feat">
+        <li>Large seven-segment speedometer with color-coded gauge</li>
+        <li>Live GPS fix status, accuracy, altitude and heading</li>
+        <li>Satellite overview for GPS, Galileo and GLONASS — enable or disable each system</li>
+        <li>Speed units: km/h, mph and knots</li>
+        <li>Dark, light or system theme</li>
+        <li>Keep-screen-on option for dashboard use</li>
+      </ul>
+      <div class="whatsnew"><b>What's new</b><br>Version 1.0 — first release.</div>
+
+      <h2 class="sec">App info</h2>
+      <div class="info">
+        <div class="i"><div class="k">Version</div><div class="val">1.0 (17)</div></div>
+        <div class="i"><div class="k">Size</div><div class="val">19.8 MB</div></div>
+        <div class="i"><div class="k">Package</div><div class="val">com.example.gnssspeed</div></div>
+        <div class="i"><div class="k">ABI</div><div class="val">x86_64</div></div>
+        <div class="i"><div class="k">Downloads</div><div class="val">Direct APK</div></div>
+        <div class="i"><div class="k">Updated</div><div class="val" id="updated">—</div></div>
+      </div>
+
+      <h2 class="sec">Data &amp; safety</h2>
+      <p class="desc" style="font-size:14px;margin-bottom:12px">This app requests the following permissions:</p>
+      <span class="chip">📍 Location — GNSS position &amp; speed</span>
+      <span class="chip">🌐 Internet — network checks</span>
+      <span class="chip">📶 Network status</span>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  GNSS Speed v1.0 · self-hosted APK page<br>
+  Files: index.html · app-release.apk · icon.png · screenshots/main.png · screenshots/settings.png
+</footer>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var btn = document.getElementById('install-btn');
+  var note = document.getElementById('install-note');
+
+  if (isAndroid) {
+    // On Android the APK download opens the system installer after it finishes,
+    // so the button acts as an Install button.
+    btn.textContent = 'Install';
+    note.innerHTML = 'Downloads <b>app-release.apk</b> (19.8&nbsp;MB) and opens the Android installer. ' +
+      'If prompted, allow <b>“Install unknown apps”</b> for this browser. ' +
+      'Note: this build contains x86_64 native libraries, so it installs on x86_64 devices and emulators.';
+  } else {
+    // No way to install an APK from this platform — act as a download button.
+    btn.textContent = 'Download APK';
+    note.innerHTML = 'Save the APK (19.8&nbsp;MB), copy it to an Android device and open it to install. ' +
+      'This build contains x86_64 native libraries, so it installs on x86_64 devices and emulators.';
+  }
+
+  // "Updated" cell: use the APK file's own last-modified date when served over HTTP
+  fetch('app-release.apk', { method: 'HEAD' }).then(function (r) {
+    var d = r.headers.get('Last-Modified');
+    if (d) document.getElementById('updated').textContent = new Date(d).toLocaleDateString();
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
